@@ -129,4 +129,5 @@
         create_time &lt; SUBDATE( now( ), INTERVAL + 10 MINUTE ) AND status = 0 AND del_flag = 0
     </update>
 
+</mapper>
 

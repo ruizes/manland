@@ -49,7 +49,7 @@ public interface BaseService<E, ID extends Serializable> {
      *
      * @return
      */
-    default Integer getTotalCount() {
+    default Long getTotalCount() {
         return getRepository().selectCount(null);
     }
 

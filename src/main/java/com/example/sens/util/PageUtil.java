@@ -58,9 +58,9 @@ public class PageUtil {
             }
             p = new Page(pageNumber, pageSize);
             if (isAsc) {
-                p.setAsc(sort);
+                p.addOrder(OrderItem.asc(sort));
             } else {
-                p.setDesc(sort);
+                p.addOrder(OrderItem.desc(sort));
             }
         } else {
             p = new Page(pageNumber, pageSize);
@@ -137,11 +137,6 @@ public class PageUtil {
         pageVo.setTotal(page.getTotal());
         pageVo.setCurrent(page.getCurrent());
         pageVo.setPages(page.getPages());
-        List<OrderItem> orderItems = page.getOrders();
-        if (orderItems != null && orderItems.size() > 0) {
-            pageVo.setSort(orderItems.get(0).getColumn());
-            pageVo.setOrder(orderItems.get(0).isAsc() ? "asc" : "desc");
-        }
         return pageVo;
     }
 

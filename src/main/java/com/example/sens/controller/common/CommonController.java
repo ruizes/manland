@@ -5,6 +5,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.web.servlet.error.ErrorController;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 import javax.servlet.http.HttpServletRequest;
 
@@ -13,6 +14,7 @@ import javax.servlet.http.HttpServletRequest;
  */
 @Slf4j
 @Controller
+@RequestMapping
 public class CommonController implements ErrorController {
 
 
@@ -22,10 +24,10 @@ public class CommonController implements ErrorController {
      * @param request request
      * @return String
      */
-    @GetMapping(value = "/error")
+    @RequestMapping(value = "/error")
     public String handleError(HttpServletRequest request) {
         Integer statusCode = (Integer) request.getAttribute("javax.servlet.error.status_code");
-        if (statusCode.equals(CommonParamsEnum.NOT_FOUND.getValue())) {
+        if (statusCode != null && statusCode.equals(CommonParamsEnum.NOT_FOUND.getValue())) {
             return "redirect:/404";
         } else {
             return "redirect:/500";
@@ -62,15 +64,5 @@ public class CommonController implements ErrorController {
     @GetMapping(value = "/500")
     public String fiveZeroZero() {
         return "common/error/500";
-    }
-
-    /**
-     * Returns the path of the error page.
-     *
-     * @return the error path
-     */
-    @Override
-    public String getErrorPath() {
-        return "/error";
     }
 }
