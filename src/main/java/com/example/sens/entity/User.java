@@ -79,4 +79,21 @@ public class User extends BaseEntity {
     @TableField(exist = false)
     private Role role;
 
+    /**
+     * 信誉分
+     */
+    private Double reputationScore;
+
+    /**
+     * 完成订单数
+     */
+    @TableField(exist = false)
+    private Integer completedOrderCount;
+
+    /**
+     * 好评数
+     */
+    @TableField(exist = false)
+    private Integer goodReviewCount;
+
 }

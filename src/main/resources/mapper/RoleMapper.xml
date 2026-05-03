@@ -108,5 +108,6 @@
     <select id="getMaxRoleByUserId" resultType="com.example.sens.entity.Role">
 
     </select>
+</mapper>
 
 
