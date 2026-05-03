@@ -19,7 +19,26 @@
           t.user_desc,
           t.status,
           t.money,
-          t.create_time
+          t.create_time,
+          t.gender,
+          t.age,
+          t.occupation,
+          t.sleep_schedule,
+          t.personality,
+          t.hygiene_level,
+          t.has_pet,
+          t.pet_type,
+          t.smoke,
+          t.drink,
+          t.cook,
+          t.hobbies,
+          t.profile_desc,
+          t.expect_gender,
+          t.expect_min_age,
+          t.expect_max_age,
+          t.accept_pet,
+          t.accept_smoke,
+          t.accept_drink
       FROM
           user_role_ref r,
           user t
