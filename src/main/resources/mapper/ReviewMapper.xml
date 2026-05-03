@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.sens.mapper.ReviewMapper">
+
+    <resultMap id="BaseResultMap" type="com.example.sens.entity.Review">
+        <id column="id" property="id"></id>
+        <result column="order_id" property="orderId"></result>
+        <result column="post_id" property="postId"></result>
+        <result column="from_user_id" property="fromUserId"></result>
+        <result column="to_user_id" property="toUserId"></result>
+        <result column="review_type" property="reviewType"></result>
+        <result column="house_quality_score" property="houseQualityScore"></result>
+        <result column="service_attitude_score" property="serviceAttitudeScore"></result>
+        <result column="hygiene_score" property="hygieneScore"></result>
+        <result column="compliance_score" property="complianceScore"></result>
+        <result column="content" property="content"></result>
+        <result column="is_anonymous" property="isAnonymous"></result>
+        <result column="create_time" property="createTime"></result>
+        <association property="fromUser" javaType="com.example.sens.entity.User">
+            <id property="id" column="from_user_id"/>
+            <result property="userDisplayName" column="from_user_display_name"/>
+            <result property="userAvatar" column="from_user_avatar"/>
+        </association>
+        <association property="toUser" javaType="com.example.sens.entity.User">
+            <id property="id" column="to_user_id"/>
+            <result property="userDisplayName" column="to_user_display_name"/>
+            <result property="userAvatar" column="to_user_avatar"/>
+        </association>
+        <association property="post" javaType="com.example.sens.entity.Post">
+            <id property="id" column="post_id"/>
+            <result property="postTitle" column="post_title"/>
+        </association>
+    </resultMap>
+
+    <select id="findByPostId" resultMap="BaseResultMap">
+        SELECT
+        r.id,
+        r.order_id,
+        r.post_id,
+        r.from_user_id,
+        r.to_user_id,
+        r.review_type,
+        r.house_quality_score,
+        r.service_attitude_score,
+        r.hygiene_score,
+        r.compliance_score,
+        r.content,
+        r.is_anonymous,
+        r.create_time,
+        u1.user_display_name from_user_display_name,
+        u1.user_avatar from_user_avatar,
+        u2.user_display_name to_user_display_name,
+        u2.user_avatar to_user_avatar,
+        p.post_title
+        FROM
+        t_review r
+        LEFT JOIN user u1 ON r.from_user_id = u1.id
+        LEFT JOIN user u2 ON r.to_user_id = u2.id
+        LEFT JOIN post p ON r.post_id = p.id
+        WHERE
+        r.post_id = #{postId} AND r.del_flag = 0
+        ORDER BY r.create_time DESC
+    </select>
+
+    <select id="findByToUserId" resultMap="BaseResultMap">
+        SELECT
+        r.id,
+        r.order_id,
+        r.post_id,
+        r.from_user_id,
+        r.to_user_id,
+        r.review_type,
+        r.house_quality_score,
+        r.service_attitude_score,
+        r.hygiene_score,
+        r.compliance_score,
+        r.content,
+        r.is_anonymous,
+        r.create_time,
+        u1.user_display_name from_user_display_name,
+        u1.user_avatar from_user_avatar,
+        u2.user_display_name to_user_display_name,
+        u2.user_avatar to_user_avatar,
+        p.post_title
+        FROM
+        t_review r
+        LEFT JOIN user u1 ON r.from_user_id = u1.id
+        LEFT JOIN user u2 ON r.to_user_id = u2.id
+        LEFT JOIN post p ON r.post_id = p.id
+        WHERE
+        r.to_user_id = #{toUserId} AND r.del_flag = 0
+        ORDER BY r.create_time DESC
+    </select>
+
+    <select id="findByOrderId" resultMap="BaseResultMap">
+        SELECT
+        r.id,
+        r.order_id,
+        r.post_id,
+        r.from_user_id,
+        r.to_user_id,
+        r.review_type,
+        r.house_quality_score,
+        r.service_attitude_score,
+        r.hygiene_score,
+        r.compliance_score,
+        r.content,
+        r.is_anonymous,
+        r.create_time,
+        u1.user_display_name from_user_display_name,
+        u1.user_avatar from_user_avatar,
+        u2.user_display_name to_user_display_name,
+        u2.user_avatar to_user_avatar,
+        p.post_title
+        FROM
+        t_review r
+        LEFT JOIN user u1 ON r.from_user_id = u1.id
+        LEFT JOIN user u2 ON r.to_user_id = u2.id
+        LEFT JOIN post p ON r.post_id = p.id
+        WHERE
+        r.order_id = #{orderId} AND r.del_flag = 0
+        ORDER BY r.create_time DESC
+    </select>
+
+    <select id="findByOrderIdAndReviewType" resultMap="BaseResultMap">
+        SELECT
+        r.id,
+        r.order_id,
+        r.post_id,
+        r.from_user_id,
+        r.to_user_id,
+        r.review_type,
+        r.house_quality_score,
+        r.service_attitude_score,
+        r.hygiene_score,
+        r.compliance_score,
+        r.content,
+        r.is_anonymous,
+        r.create_time,
+        u1.user_display_name from_user_display_name,
+        u1.user_avatar from_user_avatar,
+        u2.user_display_name to_user_display_name,
+        u2.user_avatar to_user_avatar,
+        p.post_title
+        FROM
+        t_review r
+        LEFT JOIN user u1 ON r.from_user_id = u1.id
+        LEFT JOIN user u2 ON r.to_user_id = u2.id
+        LEFT JOIN post p ON r.post_id = p.id
+        WHERE
+        r.order_id = #{orderId} AND r.review_type = #{reviewType} AND r.del_flag = 0
+        LIMIT 1
+    </select>
+
+    <select id="findByPostIdWithPage" resultMap="BaseResultMap">
+        SELECT
+        r.id,
+        r.order_id,
+        r.post_id,
+        r.from_user_id,
+        r.to_user_id,
+        r.review_type,
+        r.house_quality_score,
+        r.service_attitude_score,
+        r.hygiene_score,
+        r.compliance_score,
+        r.content,
+        r.is_anonymous,
+        r.create_time,
+        u1.user_display_name from_user_display_name,
+        u1.user_avatar from_user_avatar,
+        u2.user_display_name to_user_display_name,
+        u2.user_avatar to_user_avatar,
+        p.post_title
+        FROM
+        t_review r
+        LEFT JOIN user u1 ON r.from_user_id = u1.id
+        LEFT JOIN user u2 ON r.to_user_id = u2.id
+        LEFT JOIN post p ON r.post_id = p.id
+        WHERE
+        r.post_id = #{postId} AND r.del_flag = 0
+        ORDER BY r.create_time DESC
+    </select>
+
+    <select id="getAverageScoreByToUserId" resultType="java.lang.Double">
+        SELECT
+        AVG(
+            CASE
+                WHEN review_type = 0 THEN (house_quality_score + service_attitude_score) / 2.0
+                WHEN review_type = 1 THEN (hygiene_score + compliance_score) / 2.0
+                ELSE 0
+            END
+        )
+        FROM
+        t_review
+        WHERE
+        to_user_id = #{toUserId} AND review_type = #{reviewType} AND del_flag = 0
+    </select>
+
+    <select id="countGoodReviewsByToUserId" resultType="java.lang.Integer">
+        SELECT
+        COUNT(*)
+        FROM
+        t_review
+        WHERE
+        to_user_id = #{toUserId} AND del_flag = 0
+        AND (
+            (review_type = 0 AND (house_quality_score + service_attitude_score) / 2.0 >= 4)
+            OR
+            (review_type = 1 AND (hygiene_score + compliance_score) / 2.0 >= 4)
+        )
+    </select>
+
+    <select id="countCompletedOrdersByUserId" resultType="java.lang.Integer">
+        SELECT
+        COUNT(*)
+        FROM
+        t_order
+        WHERE
+        (user_id = #{userId} OR owner_user_id = #{userId})
+        AND status = 2 AND del_flag = 0
+    </select>
+
+</mapper>
