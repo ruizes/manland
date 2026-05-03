@@ -166,7 +166,10 @@ public class FrontPostController extends BaseController {
         boolean allowEdit = getLoginUser() != null && (loginUserIsAdmin() || Objects.equals(post.getUserId(), getLoginUserId()));
         model.addAttribute("allowEdit", allowEdit);
 
-        String[] imgUrlList = post.getImgUrl().split(",");
+        String[] imgUrlList = new String[0];
+        if (post.getImgUrl() != null && !post.getImgUrl().isEmpty()) {
+            imgUrlList = post.getImgUrl().split(",");
+        }
         model.addAttribute("imgUrlList", imgUrlList);
 
         List<Category> categoryList = categoryService.findAll();
