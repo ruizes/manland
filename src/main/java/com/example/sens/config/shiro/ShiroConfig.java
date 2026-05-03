@@ -107,4 +107,5 @@ public class ShiroConfig {
     public AllowAllCredentialsMatcher allowAllCredentialsMatcher() {
         return new AllowAllCredentialsMatcher();
     }
+}
 
