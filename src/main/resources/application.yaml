@@ -19,7 +19,7 @@ spring:
     driver-class-name: com.mysql.cj.jdbc.Driver
     url: jdbc:mysql://127.0.0.1:3306/manland?serverTimezone=Asia/Shanghai&characterEncoding=utf8&useSSL=false&allowMultiQueries=true
     username: root
-    password: 123456
+    password: root
   thymeleaf:
     mode: HTML5
     cache: false
@@ -78,3 +78,5 @@ mail:
     username: 847064370@qq.com
     password: xxx
   from:
+    name: Manland租房系统
+    email: 847064370@qq.com

@@ -19,7 +19,7 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 @Slf4j
 @SpringBootApplication
 @EnableCaching
-@EnableScheduling
+//@EnableScheduling
 @MapperScan("com.example.sens.mapper*")
 public class Application {
     public static void main(String[] args) {
